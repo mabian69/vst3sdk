@@ -1,4 +1,4 @@
-name: Build moduleinfotool
+name: Build VST3 Tools
 
 on:
   workflow_dispatch:
@@ -9,16 +9,23 @@ jobs:
 
     steps:
       - name: Clone VST3 SDK with submodules
-        run: git clone --recursive --depth 1 https://github.com/steinbergmedia/vst3sdk.git
+        run: git clone --recursive --depth 1 https://github.com
 
       - name: Configure CMake
-        run: cmake -S vst3sdk -B build -DSMTG_BUILD_EXAMPLES=OFF -DSMTG_ENABLE_VST3_PLUGIN_EXAMPLES=OFF -DSMTG_ENABLE_VST3_HOSTING_EXAMPLES=OFF
+        run: >
+          cmake -S vst3sdk -B build
+          -DSMTG_BUILD_EXAMPLES=OFF
+          -DSMTG_ENABLE_VST3_PLUGIN_EXAMPLES=OFF
+          -DSMTG_ENABLE_VST3_HOSTING_EXAMPLES=OFF
+          -DSMTG_ENABLE_VSTGUI_SUPPORT=OFF
 
-      - name: Build moduleinfotool
-        run: cmake --build build --config Release --target moduleinfotool
+      - name: Build moduleinfotool and validator
+        run: cmake --build build --config Release --target moduleinfotool validator
 
-      - name: Upload moduleinfotool.exe
+      - name: Upload VST3 tools
         uses: actions/upload-artifact@v4
         with:
-          name: moduleinfotool-windows
-          path: build/bin/Release/moduleinfotool.exe
+          name: vst3-tools-windows
+          path: |
+            build/bin/Release/moduleinfotool.exe
+            build/bin/Release/validator.exe
