@@ -1,0 +1,24 @@
+name: Build moduleinfotool
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Clone VST3 SDK with submodules
+        run: git clone --recursive --depth 1 https://github.com/steinbergmedia/vst3sdk.git
+
+      - name: Configure CMake
+        run: cmake -S vst3sdk -B build -DSMTG_BUILD_EXAMPLES=OFF -DSMTG_ENABLE_VST3_PLUGIN_EXAMPLES=OFF -DSMTG_ENABLE_VST3_HOSTING_EXAMPLES=OFF
+
+      - name: Build moduleinfotool
+        run: cmake --build build --config Release --target moduleinfotool
+
+      - name: Upload moduleinfotool.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: moduleinfotool-windows
+          path: build/bin/Release/moduleinfotool.exe
