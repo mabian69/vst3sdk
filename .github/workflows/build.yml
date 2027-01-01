@@ -9,7 +9,7 @@ jobs:
 
     steps:
       - name: Clone VST3 SDK with submodules
-        run: git clone --recursive --depth 1 https://github.com
+        run: git clone --recursive --depth 1 https://github.com/steinbergmedia/vst3sdk.git
 
       - name: Configure CMake
         run: >
